@@ -44,7 +44,7 @@ function structured(l, file, p) {
   const page = { "@type": p === "about" ? "AboutPage" : "WebPage", url: url(l, file), name: t(l, key(p, "meta")), description: t(l, key(p, "desc")),
     inLanguage: l, isPartOf: { "@type": "WebSite", "@id": SITE + "#site", name: CFG.productName, url: SITE }, about: { "@id": app["@id"] } };
   const graph = [page, app, person];
-  const ids = file === "index.html" ? [1, 2, 3, 4, 5].map((i) => `faq.${i}`)
+  const ids = file === "index.html" ? [1, 2, 3, 4, 5, 6].map((i) => `faq.${i}`)
     : file === "help.html" ? Object.keys(I18N.en).filter((k) => /^help\..+\.q$/.test(k)).map((k) => k.slice(0, -2)) : [];
   if (ids.length) graph.push({ "@type": "FAQPage", "@id": url(l, file) + "#questions", inLanguage: l,
     mainEntity: ids.map((k) => ({ "@type": "Question", name: t(l, k + ".q"), acceptedAnswer: { "@type": "Answer", text: t(l, k + ".a") } })) });
@@ -139,6 +139,6 @@ ${Object.entries(D.files).map(([k, f]) => `- [${T(`dl.${k}.t`)}](${D.base}${f.na
 
 ## Questions
 
-${[1, 2, 3, 4, 5].map((i) => qa(`faq.${i}`)).join("\n")}
+${[1, 2, 3, 4, 5, 6].map((i) => qa(`faq.${i}`)).join("\n")}
 ${Object.keys(I18N.en).filter((k) => /^help\..+\.q$/.test(k)).map((k) => qa(k.slice(0, -2))).join("\n")}`);
 console.log(`${Object.keys(PAGES).length * LANGS.length} pages, robots.txt, sitemap.xml, llms.txt`);

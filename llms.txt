@@ -49,6 +49,10 @@ Send us a WhatsApp message. We release the license from the old computer and you
 
 A short recorded message in Arabic or French, with the customer's date spoken. You can record your own voice.
 
+### Do I have to update the program myself?
+
+No. It looks for a new version every day, checks its digital signature, downloads it in the background and installs it when you are not using the program. Your data stays in place. The computer needs internet and an active trial or subscription.
+
 ### What do I need before I start?
 
 A Windows 7 to 11 or Linux computer that stays on during sending hours, a USB GSM modem, a SIM card that can send SMS, and an internet connection to start the trial.
@@ -64,6 +68,10 @@ A Windows 7 to 11 or Linux computer that stays on during sending hours, a USB GS
 ### Does the program have to stay open?
 
 No. A background service sends the reminders even when the window is closed. The computer itself must be on and the modem plugged in.
+
+### Do I have to update the program myself?
+
+No. It looks for a new version every day, checks its digital signature, downloads it in the background and installs it when you are not using the program. Your data stays in place. The computer needs internet and an active trial or subscription.
 
 ### Which modem should I choose?
 
