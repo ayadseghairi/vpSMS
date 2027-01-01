@@ -83,7 +83,7 @@
         el.setAttribute(p[0], t(p[1]));
       });
     });
-    document.title = t("meta.title");
+    document.title = t(document.documentElement.dataset.title || "meta.title");
     document.querySelectorAll("[data-product]").forEach(function (el) { el.textContent = CFG.productName || "vpSMS"; });
     document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
 
@@ -95,20 +95,53 @@
     });
     renderPricing();
 
-    // Downloads: hide missing links and point to WhatsApp instead
-    var missing = false;
-    document.querySelectorAll("[data-dl]").forEach(function (a) {
-      var url = (CFG.downloads || {})[a.dataset.dl];
-      a.hidden = !url;
-      if (url) a.href = url; else missing = true;
-    });
-    document.querySelector(".dl-missing").hidden = !missing;
+    renderDownloads();
     document.querySelector(".year").textContent = new Date().getFullYear();
     updatePauseLabel();
     renderIndustry(true);
   }
 
-  // ---------------------------------------------------------------- hero demo
+  // ---------------------------------------------------------------- download page
+  function visitorSystem() {
+    var ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || touchMac) return "mobile";
+    if (/Macintosh/.test(ua)) return "mac";
+    return /Linux|X11/.test(ua) && !/Windows/.test(ua) ? "linux" : "windows";
+  }
+  function renderDownloads() {
+    var page = document.querySelector(".dl-hero");
+    if (!page) return;
+    var D = CFG.downloads || {}, files = D.files || {}, sys = visitorSystem();
+    var size = function (f) { return t("dl.mb", { n: Math.round(f.size / 1e6) }); };
+    var best = files[sys], cta = page.querySelector(".dl-main"), hint = page.querySelector(".dl-hint");
+    cta.hidden = hint.hidden = !best;
+    if (best) {
+      cta.href = D.base + best.name;
+      cta.querySelector("span").textContent = t("dl.for." + sys);
+      var date = new Date(D.date + "T12:00:00").toLocaleDateString(lang === "ar" ? "ar-DZ" : lang, { year: "numeric", month: "long", day: "numeric" });
+      hint.textContent = t("dl.hint", { version: D.version, date: date, size: size(best) });
+    }
+    page.querySelector(".dl-mobile").hidden = sys !== "mobile";
+    page.querySelector(".dl-mac").hidden = sys !== "mac";
+    page.querySelector(".dl-none").hidden = !!files.windows;
+    document.querySelectorAll("[data-file]").forEach(function (row) {
+      var f = files[row.dataset.file];
+      row.hidden = !f;
+      if (!f) return;
+      var a = row.querySelector(".btn");
+      a.href = D.base + f.name;
+      a.setAttribute("aria-label", t("dl.btn") + ", " + t("dl." + row.dataset.file + ".t"));
+      row.querySelector(".dl-size").textContent = size(f);
+      row.querySelector(".dl-name").textContent = f.name;
+      row.querySelector(".dl-sha").textContent = f.sha256;
+    });
+    if (files.linux) {
+      var dir = files.linux.name.replace(/\.tar\.gz$/, "");
+      document.querySelector(".dl-cmd").textContent = "tar xzf " + files.linux.name + "\ncd " + dir + "\nsudo ./install.sh";
+    }
+  }
+
+  // ---------------------------------------------------------------- hero demo (home page only)
   var demo = {
     industry: "inspection", step: 0, timer: null, paused: reduceMotion,
     phone: document.querySelector(".phone"),
@@ -121,6 +154,7 @@
   var CLOCKS = ["09:00", "09:30", "10:00"];
 
   function renderIndustry(keepStep) {
+    if (!demo.phone) return;
     var k = demo.industry;
     demo.sender.textContent = t("msg." + k + ".from");
     demo.callFrom.textContent = t("msg." + k + ".from");
@@ -184,6 +218,7 @@
   }
 
   function updatePauseLabel() {
+    if (!demo.phone) return;
     var label = t(demo.paused ? "demo.play" : "demo.pause");
     demo.pause.querySelector(".sr").textContent = label;
     demo.pause.title = label;
@@ -205,9 +240,9 @@
       target.focus(); target.click();
     });
   });
-  demo.pause.addEventListener("click", function () { setPaused(!demo.paused); });
+  if (demo.pause) demo.pause.addEventListener("click", function () { setPaused(!demo.paused); });
   // stop the loop while the hero is off screen
-  if ("IntersectionObserver" in window) {
+  if (demo.phone && "IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) clearTimeout(demo.timer);
@@ -218,6 +253,7 @@
 
   // floating WhatsApp button (phones, tablets): only once the hero's own buttons are off screen
   var fab = document.querySelector(".wa-fab"), heroCta = document.querySelector(".hero .cta-row");
+  if (fab && !heroCta) fab.classList.add("on");   // .page-hero without buttons
   if (fab && heroCta) {
     if ("IntersectionObserver" in window)
       new IntersectionObserver(function (en) { fab.classList.toggle("on", !en[0].isIntersecting); }).observe(heroCta);
@@ -235,6 +271,7 @@
 
   applyLanguage();
   document.documentElement.classList.remove("lang-wait");   // set by i18n.js
+  if (!demo.phone) return;
   if (!demo.paused) schedule(900);
   else demo.pause.setAttribute("aria-pressed", "true");
 })();

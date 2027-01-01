@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-title="help.meta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide vpSMS : modem, clients, licence et problèmes courants</title>
+<meta name="description" data-i18n-attr="content:help.desc" content="Installez vpSMS, choisissez un modem, importez vos clients, activez la licence et réglez les problèmes courants.">
+<meta name="theme-color" content="#1B1240">
+<link rel="canonical" href="https://vpsms.ayadseghiri.dev/help">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="vpSMS">
+<meta property="og:url" content="https://vpsms.ayadseghiri.dev/help">
+<meta property="og:title" content="Aide vpSMS : modem, clients, licence et problèmes courants">
+<meta property="og:description" content="Installez vpSMS, choisissez un modem, importez vos clients, activez la licence et réglez les problèmes courants.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="preload" href="fonts/ReadexPro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=5">
+<script src="config.js?v=5"></script>
+<script src="i18n.js?v=5"></script>
+<script src="i18n-pages.js?v=5"></script>
+<script src="app.js?v=5" defer></script>
+</head>
+<body>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7c.2.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.3z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" data-product>vpSMS</a>
+    <nav class="nav" aria-label="Menu">
+      <a href="./#how" data-i18n="nav.how">Fonctionnement</a>
+      <a href="./#industries" data-i18n="nav.industries">Métiers</a>
+      <a href="./#pricing" data-i18n="nav.pricing">Tarifs</a>
+      <a href="./#faq" data-i18n="nav.faq">Questions</a>
+      <a href="download.html" data-i18n="nav.download">Télécharger</a>
+      <a href="help.html" aria-current="page" data-i18n="nav.help">Aide</a>
+    </nav>
+    <div class="top-actions">
+      <div class="langs" role="group" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="ar" lang="ar">عربي</button>
+        <button type="button" data-lang="fr" lang="fr">FR</button>
+        <button type="button" data-lang="en" lang="en">EN</button>
+      </div>
+      <a class="btn wa small" data-wa="hello" href="#" target="_blank" rel="noopener" data-i18n-attr="aria-label:nav.whatsapp" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="nav.whatsapp">WhatsApp</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero page-hero">
+  <div class="dusk" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 data-i18n="help.title">Aide</h1>
+    <p class="lede" data-i18n="help.sub">Trouvez la réponse ici, ou écrivez-nous et nous vous aidons directement.</p>
+    <div class="cta-row">
+      <a class="btn wa" data-wa="hello" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="hero.ask">Demander sur WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap doc">
+    <nav class="toc" aria-labelledby="toc-h">
+      <h2 id="toc-h" data-i18n="help.toc">Sujets</h2>
+      <ul>
+        <li><a href="#start" data-i18n="help.start">Premiers pas</a></li>
+        <li><a href="#modem" data-i18n="help.modem">Modem et appels</a></li>
+        <li><a href="#customers" data-i18n="help.customers">Clients et Enacta</a></li>
+        <li><a href="#license" data-i18n="help.license">Essai et licence</a></li>
+        <li><a href="#problems" data-i18n="help.problems">Problèmes courants</a></li>
+      </ul>
+    </nav>
+    <div class="doc-body">
+      <section id="start">
+        <h2 data-i18n="help.start">Premiers pas</h2>
+        <details><summary data-i18n="help.start.1.q">De quoi ai-je besoin pour commencer ?</summary><p data-i18n="help.start.1.a">Un ordinateur sous Windows 7 à 11 ou Linux, allumé pendant les heures d'envoi, un modem GSM USB, une carte SIM qui peut envoyer des SMS, et une connexion Internet pour démarrer l'essai.</p></details>
+        <details><summary data-i18n="help.start.2.q">Dans quel ordre tout configurer ?</summary><p data-i18n="help.start.2.a">1. Installez le programme et ouvrez-le.
+2. Branchez le modem et vérifiez dans la page Modems qu'il affiche « Prêt ».
+3. Dans Paramètres, cliquez sur « Envoyer un message de test » et envoyez-le à votre numéro.
+4. Ajoutez vos clients.
+5. Vérifiez les textes dans la page Messages et les jours dans Calendrier des rappels.</p></details>
+        <details><summary data-i18n="help.start.3.q">Le programme doit-il rester ouvert ?</summary><p data-i18n="help.start.3.a">Non. Un service en arrière-plan envoie les rappels même si la fenêtre est fermée. L'ordinateur doit être allumé et le modem branché.</p></details>
+      </section>
+      <section id="modem">
+        <h2 data-i18n="help.modem">Modem et appels</h2>
+        <details><summary data-i18n="help.modem.1.q">Quel modem choisir ?</summary><p data-i18n="help.modem.1.a">Pour les SMS seuls, une clé USB Huawei comme la E3131 suffit. Pour les SMS et les appels, choisissez une Huawei E1550 ou E173 avec un micrologiciel voix. Deux clés du même modèle peuvent avoir un micrologiciel différent : demandez-nous avant d'en acheter une pour les appels.</p></details>
+        <details><summary data-i18n="help.modem.2.q">Pourquoi les options d'appel n'apparaissent-elles pas ?</summary><p data-i18n="help.modem.2.a">Le programme vérifie chaque modem. S'il ne prend pas en charge la voix, comme les E3131 et E3372, les appels sont masqués et les SMS continuent de fonctionner.</p></details>
+        <details><summary data-i18n="help.modem.3.q">Puis-je utiliser plusieurs modems ?</summary><p data-i18n="help.modem.3.a">Oui. Ils se partagent le travail : c'est plus rapide, et vous pouvez utiliser des cartes SIM de plusieurs opérateurs.</p></details>
+        <details><summary data-i18n="help.modem.4.q">Combien de SMS compte un message ?</summary><p data-i18n="help.modem.4.a">Un SMS contient 70 caractères en arabe et 160 en lettres latines. Certaines lettres accentuées ramènent aussi la limite à 70. Un texte plus long part en plusieurs parties, et votre opérateur facture chaque partie. Le programme affiche ce nombre pendant que vous écrivez.</p></details>
+      </section>
+      <section id="customers">
+        <h2 data-i18n="help.customers">Clients et Enacta</h2>
+        <details><summary data-i18n="help.customers.1.q">Comment importer un fichier Excel ?</summary><p data-i18n="help.customers.1.a">Dans la page Clients, cliquez sur « Importer CSV / Excel ». La première ligne doit contenir les noms des colonnes, avec au moins un téléphone et une date. Le programme reconnaît les colonnes et les affiche avant l'import.</p></details>
+        <details><summary data-i18n="help.customers.2.q">Comment connecter Enacta ?</summary><p data-i18n="help.customers.2.a">Ouvrez Sources de données, cliquez sur « Ajouter une source », choisissez Enacta, puis « Détecter automatiquement ». Le programme cherche le serveur Enacta sur votre ordinateur et votre réseau local. Cliquez ensuite sur « Synchroniser ». vpSMS ne fait que lire Enacta ; il n'y modifie rien.</p></details>
+        <details><summary data-i18n="help.customers.3.q">Un client ne veut plus de messages. Que faire ?</summary><p data-i18n="help.customers.3.a">Ouvrez la fiche du client et cochez « Ne pas contacter ». Vérifiez ensuite dans File d'envoi s'il reste un message en attente, et annulez-le.</p></details>
+      </section>
+      <section id="license">
+        <h2 data-i18n="help.license">Essai et licence</h2>
+        <details><summary data-i18n="help.license.1.q">Comment démarre l'essai gratuit ?</summary><p data-i18n="help.license.1.a">Tout seul, à l'ouverture du programme sur un ordinateur connecté à Internet. Il dure 14 jours avec toutes les fonctions, une fois par ordinateur.</p></details>
+        <details><summary data-i18n="help.license.2.q">Comment activer ma licence ?</summary><p data-i18n="help.license.2.a">Ouvrez la page Licence, saisissez la clé reçue et cliquez sur « Activer ». L'ordinateur doit être connecté à Internet à ce moment-là.</p></details>
+        <details><summary data-i18n="help.license.3.q">Fonctionne-t-il sans Internet ?</summary><p data-i18n="help.license.3.a">Oui, l'envoi n'utilise pas Internet. Le programme doit seulement joindre notre serveur de temps en temps pour vérifier la licence ; il continue jusqu'à 14 jours sans lui, dans la limite de votre abonnement.</p></details>
+        <details><summary data-i18n="help.license.4.q">Je change d'ordinateur. Que faire ?</summary><p data-i18n="help.license.4.a">Écrivez-nous sur WhatsApp avant de réinitialiser l'ancien. Nous libérons la licence et vous aidons à déplacer vos données.</p></details>
+      </section>
+      <section id="problems">
+        <h2 data-i18n="help.problems">Problèmes courants</h2>
+        <details><summary data-i18n="help.problems.1.q">Windows affiche « éditeur inconnu »</summary><p data-i18n="help.problems.1.a">L'installateur n'est pas encore signé numériquement. Si vous l'avez téléchargé depuis ce site, cliquez sur Informations complémentaires, puis Exécuter quand même. La page Télécharger donne le code SHA-256 pour vérifier le fichier.</p></details>
+        <details><summary data-i18n="help.problems.2.q">Le modem est introuvable ou « Hors ligne »</summary><p data-i18n="help.problems.2.a">Fermez le logiciel de l'opérateur s'il est ouvert, car il bloque le modem. Débranchez le modem, attendez 10 secondes, rebranchez-le, puis cliquez sur « Rechercher les modems ». Sous Windows, s'il reste introuvable, relancez l'installation et cochez le pilote Huawei.</p></details>
+        <details><summary data-i18n="help.problems.3.q">Les messages ne partent pas</summary><p data-i18n="help.problems.3.a">Vérifiez dans cet ordre : le modem affiche « Prêt », la SIM a du crédit, vous êtes dans les heures d'envoi, la limite journalière n'est pas atteinte et la page Licence n'affiche pas d'alerte. La page File d'envoi donne la raison de chaque échec.</p></details>
+        <details><summary data-i18n="help.problems.4.q">Que signifie « Incertain » ?</summary><p data-i18n="help.problems.4.a">Le modem n'a pas confirmé le message : le client l'a peut-être déjà reçu. Le programme ne le renvoie pas tout seul. Demandez au client si possible, puis cliquez sur « Relancer » seulement s'il n'a rien reçu.</p></details>
+        <details><summary data-i18n="help.problems.5.q">Comment vous envoyer les détails d'un problème ?</summary><p data-i18n="help.problems.5.a">Dans Paramètres, cliquez sur « Créer un fichier pour l'assistance » et envoyez-nous le fichier sur WhatsApp. Il contient des journaux techniques, où peuvent figurer des numéros de clients, et nous l'utilisons uniquement pour régler votre problème.</p></details>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span><bdi dir="ltr"><b data-product>vpSMS</b> © <span class="year"></span> <a class="me" href="https://ayadseghiri.dev/" target="_blank" rel="author noopener">Ayad Seghiri</a></bdi>. <span data-i18n="foot.rights"></span></span>
+    <nav class="foot-nav" data-i18n-attr="aria-label:foot.links" aria-label="Pages du site">
+      <a href="download.html" data-i18n="nav.download">Télécharger</a>
+      <a href="help.html" aria-current="page" data-i18n="nav.help">Aide</a>
+      <a href="about.html" data-i18n="nav.about">À propos et contact</a>
+      <a href="privacy.html" data-i18n="nav.privacy">Confidentialité et conditions</a>
+    </nav>
+    <a class="foot-wa" data-wa="hello" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp</a>
+  </div>
+</footer>
+<a class="wa-fab" data-wa="hello" href="#" target="_blank" rel="noopener" data-i18n-attr="aria-label:nav.whatsapp" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+</body>
+</html>

@@ -16,10 +16,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico">
 <link rel="preload" href="fonts/ReadexPro.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script src="config.js"></script>
-<script src="i18n.js"></script>
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=5">
+<script src="config.js?v=5"></script>
+<script src="i18n.js?v=5"></script>
+<script src="app.js?v=5" defer></script>
 </head>
 <body>
 
@@ -44,6 +44,8 @@
       <a href="#industries" data-i18n="nav.industries">Métiers</a>
       <a href="#pricing" data-i18n="nav.pricing">Tarifs</a>
       <a href="#faq" data-i18n="nav.faq">Questions</a>
+      <a href="download.html" data-i18n="nav.download">Télécharger</a>
+      <a href="help.html" data-i18n="nav.help">Aide</a>
     </nav>
     <div class="top-actions">
       <div class="langs" role="group" data-i18n-attr="aria-label:lang.label">
@@ -64,7 +66,7 @@
       <h1 data-i18n="hero.title">Rappelez vos clients par SMS et appel automatique, depuis un seul système.</h1>
       <p class="lede" data-i18n="hero.sub"></p>
       <div class="cta-row">
-        <a class="btn light" href="#trial" data-i18n="hero.trial">Commencer l'essai gratuit</a>
+        <a class="btn light" href="download.html" data-i18n="hero.trial">Commencer l'essai gratuit</a>
         <a class="btn wa" data-wa="hello" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="hero.ask">Demander sur WhatsApp</span></a>
       </div>
       <p class="hero-note" data-i18n="hero.note"></p>
@@ -175,11 +177,9 @@
     <h2 data-i18n="trial.title">Essayez gratuitement</h2>
     <p data-i18n="trial.sub"></p>
     <div class="cta-row">
-      <a class="btn light dl" data-dl="windows" href="#"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="trial.win">Télécharger pour Windows</span></a>
-      <a class="btn ghost dl" data-dl="linux" href="#"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="trial.linux">Télécharger pour Linux</span></a>
+      <a class="btn light" href="download.html"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="trial.get">Aller à la page de téléchargement</span></a>
       <a class="btn wa" data-wa="download" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="hero.ask">Demander sur WhatsApp</span></a>
     </div>
-    <p class="dl-missing" hidden data-i18n="trial.soon"></p>
   </div>
 </section>
 
@@ -197,7 +197,13 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span><b data-product>vpSMS</b> © <span class="year"></span> Ayad Seghiri. <span data-i18n="foot.rights"></span></span>
+    <span><bdi dir="ltr"><b data-product>vpSMS</b> © <span class="year"></span> <a class="me" href="https://ayadseghiri.dev/" target="_blank" rel="author noopener">Ayad Seghiri</a></bdi>. <span data-i18n="foot.rights"></span></span>
+    <nav class="foot-nav" data-i18n-attr="aria-label:foot.links" aria-label="Pages du site">
+      <a href="download.html" data-i18n="nav.download">Télécharger</a>
+      <a href="help.html" data-i18n="nav.help">Aide</a>
+      <a href="about.html" data-i18n="nav.about">À propos et contact</a>
+      <a href="privacy.html" data-i18n="nav.privacy">Confidentialité et conditions</a>
+    </nav>
     <a class="foot-wa" data-wa="hello" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp</a>
   </div>
 </footer>
