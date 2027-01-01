@@ -118,14 +118,14 @@
     steps: document.querySelectorAll(".steps li"), chips: document.querySelectorAll("[data-ind]"),
     pause: document.querySelector(".pause")
   };
-  var CLOCKS = ["09:00", "09:00", "10:00"];
+  var CLOCKS = ["09:00", "09:30", "10:00"];
 
   function renderIndustry(keepStep) {
     var k = demo.industry;
     demo.sender.textContent = t("msg." + k + ".from");
     demo.callFrom.textContent = t("msg." + k + ".from");
-    demo.b1.textContent = isolate(t("msg." + k + ".1"));
-    demo.b2.textContent = isolate(t("msg." + k + ".2"));
+    fillMessage(demo.b1, t("msg." + k + ".1"));
+    fillMessage(demo.b2, t("msg." + k + ".2"));
     demo.chips.forEach(function (c) {
       var on = c.dataset.ind === k;
       c.setAttribute("aria-selected", String(on));
@@ -135,13 +135,21 @@
     showStep(demo.paused ? 3 : demo.step);
   }
 
-  // Keep plate numbers, references and times in reading order inside Arabic text (Unicode isolates).
-  function isolate(text) {
-    if (lang !== "ar") return text;
-    return text.replace(/[0-9A-Za-z]+(?:[-\/:.][0-9A-Za-z]+)+/g, "\u2066$&\u2069");
+  // Plate numbers, references, dates and times stay left-to-right and on one line: broken over two
+  // lines inside Arabic text, their parts would appear in the wrong order.
+  function fillMessage(el, text) {
+    el.textContent = "";
+    text.split(/([0-9A-Za-z]+(?:[-\/:.][0-9A-Za-z]+)+)/).forEach(function (part, i) {
+      if (i % 2 === 0) { el.appendChild(document.createTextNode(part)); return; }
+      var ref = document.createElement("bdi");
+      ref.dir = "ltr";
+      ref.className = "ref";
+      ref.textContent = part;
+      el.appendChild(ref);
+    });
   }
 
-  // step 1: SMS a week before, step 2: SMS the day before, step 3: call on the day
+  // step 1: SMS a week before, step 2: SMS the day before, step 3: call the day before (the program's default schedule)
   function showStep(n) {
     demo.b1.classList.toggle("show", n >= 1);
     demo.b2.classList.toggle("show", n >= 2);
