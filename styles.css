@@ -26,9 +26,6 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-/* until the texts are in the visitor's language (see the end of i18n.js) */
-.lang-wait body { visibility: hidden; animation: lang-show 0s 3s forwards; }
-@keyframes lang-show { to { visibility: visible; } }
 body {
   margin: 0;
   font-family: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
@@ -82,8 +79,8 @@ p { margin: 0; }
 .nav a:hover { opacity: 1; }
 .top-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 14px; }
 .langs { display: flex; background: rgba(255, 255, 255, .1); border-radius: 999px; padding: 3px; }
-.langs button { font: inherit; font-size: .85rem; color: #fff; background: none; border: 0; padding: .35em .8em; border-radius: 999px; cursor: pointer; opacity: .75; }
-.langs button[aria-pressed="true"] { background: #fff; color: var(--night); opacity: 1; font-weight: 600; }
+.langs a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: .85rem; color: #fff; padding: .35em .8em; border-radius: 999px; cursor: pointer; opacity: .75; }
+.langs a[aria-current] { background: #fff; color: var(--night); opacity: 1; font-weight: 600; }
 
 /* ---------------------------------------------------------------- dusk gradient */
 .hero, .trial { position: relative; color: #fff; isolation: isolate; overflow: hidden; }
@@ -349,7 +346,7 @@ details p { padding: 0 0 22px; color: var(--ink-2); max-width: 64ch; }
 
 /* ---------------------------------------------------------------- touch sizes and small screens */
 .nav a { padding: 10px 0; }
-.langs button { min-height: 38px; min-width: 40px; }
+.langs a { min-height: 38px; min-width: 40px; }
 .foot-wa { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 .wa-fab {
   display: none; position: fixed; z-index: 20;
@@ -374,7 +371,7 @@ details p { padding: 0 0 22px; color: var(--ink-2); max-width: 64ch; }
   .top-in { gap: 8px; }
   .top-actions { gap: 8px; }
   .brand { font-size: 1.15rem; }
-  .langs button { padding: .35em .55em; min-width: 36px; }
+  .langs a { padding: .35em .55em; min-width: 36px; }
   .hero h1 { font-size: 2.05rem; }
   .steps li { font-size: .76rem; }
   .steps li b { font-size: .8rem; }

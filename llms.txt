@@ -1,0 +1,130 @@
+# vpSMS
+
+> Windows and Linux software that reminds your customers by SMS and automated call before every important date. For vehicle inspection centers, insurance agencies, clinics, law offices and maintenance companies in Algeria.
+
+- Type: desktop program with a background service, for Windows 7 to 11 (32 and 64-bit) and Linux x86_64
+- Languages: Arabic, French, English
+- Price: 3300 DZD per month; 35640 DZD for 12 months (10% off). SMS and calls are charged by the customer's own mobile operator.
+- Free trial: 14 days, every feature, no payment and no account
+- Current version: 2.0.0 (2027-01-01)
+- Needs: a USB GSM modem and a SIM card; automated calls need a modem with voice support
+- Connects to: Enacta (vehicle inspection software, read only), Excel and CSV files, SQL databases over ODBC
+- Developer: Ayad Seghiri, Khenchela, Algeria (https://ayadseghiri.dev/)
+- Contact: WhatsApp +213778582688, ayadseghiri@gmail.com
+
+## Pages
+
+- [Customer reminder software by SMS and automated call | vpSMS](https://vpsms.ayadseghiri.dev/en/): Windows and Linux software that reminds your customers by SMS and automated call before every important date. For vehicle inspection centers, insurance agencies, clinics, law offices and maintenance companies in Algeria.
+- [Download vpSMS for Windows and Linux](https://vpsms.ayadseghiri.dev/en/download.html): Download vpSMS for Windows 7 to 11 or Linux and try it free for 14 days.
+- [vpSMS help: modem, customers, license and common problems](https://vpsms.ayadseghiri.dev/en/help.html): Set up vpSMS, choose a modem, import your customers, activate the license and fix common problems.
+- [About vpSMS and contact](https://vpsms.ayadseghiri.dev/en/about.html): Who makes vpSMS, how it works and how to reach us.
+- [Privacy and terms of vpSMS](https://vpsms.ayadseghiri.dev/en/privacy.html): What vpSMS keeps on your computer, what our server receives, and the terms of the trial and subscription.
+- Also in [French](https://vpsms.ayadseghiri.dev/) and [Arabic](https://vpsms.ayadseghiri.dev/ar/)
+
+## Downloads
+
+- [Windows, all computers](https://github.com/ayadseghairi/vpSMS/releases/download/v2.0.0/vpsms-setup-2.0.0-windows-x86.exe): Windows 7, 8, 10 and 11, 32 or 64-bit
+- [Windows 64-bit](https://github.com/ayadseghairi/vpSMS/releases/download/v2.0.0/vpsms-setup-2.0.0-windows-x64.exe): 64-bit Windows 7 to 11 only
+- [Linux 64-bit](https://github.com/ayadseghairi/vpSMS/releases/download/v2.0.0/vpsms-2.0.0-linux-x64.tar.gz): Recent distributions with systemd (x86_64)
+
+## Questions
+
+### Which modem do I need?
+
+A USB GSM modem such as the Huawei E3131 or E173 with any SIM card. For automated calls, the modem must support voice; we can tell you which models work. Several modems can be used together to send faster.
+
+### Does it work on an old computer?
+
+Yes. It runs on Windows 7, 8, 10 and 11 (32 or 64-bit) and on Linux, and needs very little memory.
+
+### Can it read the customers from my software?
+
+Enacta, used by technical inspection agencies, is supported directly. Other software can export to Excel or CSV, and the program imports that file. Ask us if you want your software connected.
+
+### What happens if I change computers?
+
+Send us a WhatsApp message. We release the license from the old computer and you activate it on the new one.
+
+### What do the automated calls say?
+
+A short recorded message in Arabic or French, with the customer's date spoken. You can record your own voice.
+
+### What do I need before I start?
+
+A Windows 7 to 11 or Linux computer that stays on during sending hours, a USB GSM modem, a SIM card that can send SMS, and an internet connection to start the trial.
+
+### In what order do I set it up?
+
+1. Install the program and open it.
+2. Plug in the modem and check on the Modems page that it shows “Ready”.
+3. In Settings, click “Send a test message” and send one to your own number.
+4. Add your customers.
+5. Check the texts on the Messages page and the days on the Reminder schedule page.
+
+### Does the program have to stay open?
+
+No. A background service sends the reminders even when the window is closed. The computer itself must be on and the modem plugged in.
+
+### Which modem should I choose?
+
+For SMS only, a Huawei USB stick such as the E3131 is enough. For SMS and calls, choose a Huawei E1550 or E173 with voice firmware. Two sticks of the same model can have different firmware, so ask us before you buy one for calls.
+
+### Why don't I see the call options?
+
+The program checks each modem. If it does not support voice, as with the E3131 and E3372, calls are hidden and SMS keep working.
+
+### Can I use several modems?
+
+Yes. They share the work, which is faster and lets you use SIM cards from several operators.
+
+### How many SMS does one message use?
+
+One SMS holds 70 characters in Arabic and 160 in Latin letters. Some accented letters also lower the limit to 70. A longer text is sent in several parts, and your operator charges for each part. The program shows the number of parts while you write.
+
+### How do I import an Excel file?
+
+On the Customers page, click “Import CSV / Excel”. The first row must hold the column names, with at least a phone number and a date. The program recognizes the columns and shows them before it imports.
+
+### How do I connect Enacta?
+
+Open Data sources, click “Add a data source”, choose Enacta, then “Detect automatically”. The program looks for the Enacta server on your computer and local network. Then click “Sync now”. vpSMS only reads Enacta; it changes nothing in it.
+
+### A customer does not want any more messages. What do I do?
+
+Open the customer and tick “Do not contact”. Then check the Send queue page for a message already waiting, and cancel it there.
+
+### How does the free trial start?
+
+By itself, when the program is opened on a computer with internet. It lasts 14 days with every feature, once per computer.
+
+### How do I activate my license?
+
+Open the License page, enter the key you received and click “Activate”. The computer must be online at that moment.
+
+### Does it work without internet?
+
+Yes, sending does not use the internet. The program only needs to reach our server from time to time to check the license; it carries on for up to 14 days without it, within your subscription period.
+
+### I am changing computers. What do I do?
+
+Write to us on WhatsApp before you reset the old one. We release the license, and help you move your data.
+
+### Windows shows “unknown publisher”
+
+The installer is not digitally signed yet. If you downloaded it from this site, click More info, then Run anyway. The Download page shows the SHA-256 code to check the file.
+
+### The modem is not found, or shows “Offline”
+
+Close your operator's own program if it is open, because it blocks the modem. Unplug the modem, wait 10 seconds, plug it back in, then click “Scan for modems”. On Windows, run the installer again and tick the Huawei driver if it is still not found.
+
+### Messages are not being sent
+
+Check in this order: the modem shows “Ready”, the SIM has credit, it is within sending hours, the daily limit is not reached, and the License page shows no warning. The Send queue page shows the reason for each failed message.
+
+### What does “Uncertain” mean?
+
+The modem did not confirm the message, so the customer may already have it. The program does not send it again by itself. Ask the customer if you can, then click “Retry” only if nothing arrived.
+
+### How do I send you the details of a problem?
+
+In Settings, click “Create support file” and send us the file on WhatsApp. It holds technical logs, which can include customers' phone numbers, and we use it only to solve your problem.

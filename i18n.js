@@ -43,8 +43,8 @@ window.I18N = {
     "dl.sum": "Check the file (SHA-256)",
     "dl.help": "Stuck? We can help you install it.",
     "dl.none": "Ask us for the download link on WhatsApp",
-    "meta.title": "{product}: SMS and automated call reminders for your customers",
-    "meta.desc": "Remind your customers by SMS and automated calls before every important date. For inspection centers, insurance agencies, clinics, law offices and maintenance companies.",
+    "meta.title": "Customer reminder software by SMS and automated call | {product}",
+    "meta.desc": "Windows and Linux software that reminds your customers by SMS and automated call before every important date. For vehicle inspection centers, insurance agencies, clinics, law offices and maintenance companies in Algeria.",
     "nav.how": "How it works",
     "nav.industries": "Industries",
     "nav.pricing": "Pricing",
@@ -198,8 +198,8 @@ window.I18N = {
     "dl.sum": "Vérifier le fichier (SHA-256)",
     "dl.help": "Un problème ? Nous vous aidons à l'installer.",
     "dl.none": "Demandez-nous le lien de téléchargement sur WhatsApp",
-    "meta.title": "{product} : rappels par SMS et appels automatiques pour vos clients",
-    "meta.desc": "Rappelez vos clients par SMS et appel automatique avant chaque date importante. Pour centres de contrôle technique, assurances, cliniques, cabinets juridiques et maintenance.",
+    "meta.title": "Logiciel de rappel clients par SMS et appel automatique | {product}",
+    "meta.desc": "Logiciel Windows et Linux qui rappelle vos clients par SMS et appel automatique avant chaque date importante. Pour centres de contrôle technique, assurances, cliniques, cabinets juridiques et maintenance en Algérie.",
     "nav.how": "Fonctionnement",
     "nav.industries": "Métiers",
     "nav.pricing": "Tarifs",
@@ -353,8 +353,8 @@ window.I18N = {
     "dl.sum": "التحقق من الملف (SHA-256)",
     "dl.help": "واجهت صعوبة؟ نساعدك على التثبيت.",
     "dl.none": "اطلب منا رابط التحميل عبر واتساب",
-    "meta.title": "{product}: تذكير زبائنك بالرسائل القصيرة والمكالمات الآلية",
-    "meta.desc": "ذكّر زبائنك برسالة SMS ومكالمة آلية قبل كل موعد مهم. لمراكز المراقبة التقنية ووكالات التأمين والعيادات والمكاتب القانونية وشركات الصيانة.",
+    "meta.title": "برنامج تذكير الزبائن برسائل SMS والمكالمات الآلية | {product}",
+    "meta.desc": "برنامج لـ Windows و Linux يذكّر زبائنك برسالة SMS ومكالمة آلية قبل كل موعد مهم. لمراكز المراقبة التقنية ووكالات التأمين والعيادات والمكاتب القانونية وشركات الصيانة في الجزائر.",
     "nav.how": "طريقة العمل",
     "nav.industries": "المجالات",
     "nav.pricing": "الأسعار",
@@ -466,7 +466,3 @@ window.I18N = {
     "lang.label": "اللغة"
   }
 };
-
-// The page stays hidden until app.js has put the texts in the visitor's language: showing it
-// earlier makes everything jump (styles.css shows it anyway after 3 s if app.js cannot load).
-document.documentElement.classList.add("lang-wait");

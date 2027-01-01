@@ -6,16 +6,7 @@
   var LANGS = ["ar", "fr", "en"];
   var INDUSTRIES = ["inspection", "insurance", "clinic", "contracts", "maintenance"];
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var lang = pickLanguage();
-
-  function pickLanguage() {
-    var q = new URLSearchParams(location.search).get("lang");
-    if (LANGS.indexOf(q) >= 0) return q;
-    try { var s = localStorage.getItem("lang"); if (LANGS.indexOf(s) >= 0) return s; } catch (e) {}
-    var nav = (navigator.languages || [navigator.language || "fr"]).map(function (l) { return String(l).slice(0, 2); });
-    for (var i = 0; i < nav.length; i++) if (LANGS.indexOf(nav[i]) >= 0) return nav[i];
-    return "fr";
-  }
+  var lang = document.documentElement.lang;   // each language has its own pages (see build.mjs)
 
   function t(key, vars) {
     var s = (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || "";
@@ -74,8 +65,6 @@
   }
 
   function applyLanguage() {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
       el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
@@ -83,9 +72,7 @@
         el.setAttribute(p[0], t(p[1]));
       });
     });
-    document.title = t(document.documentElement.dataset.title || "meta.title");
     document.querySelectorAll("[data-product]").forEach(function (el) { el.textContent = CFG.productName || "vpSMS"; });
-    document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
 
     // WhatsApp links with a prefilled message
     document.querySelectorAll("[data-wa]").forEach(function (a) {
@@ -260,17 +247,11 @@
     else fab.classList.add("on");
   }
 
-  document.querySelectorAll("[data-lang]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      lang = b.dataset.lang;
-      try { localStorage.setItem("lang", lang); } catch (e) {}
-      try { var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch (e) {}
-      applyLanguage();
-    });
+  document.querySelectorAll("[data-lang]").forEach(function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {} });
   });
 
   applyLanguage();
-  document.documentElement.classList.remove("lang-wait");   // set by i18n.js
   if (!demo.phone) return;
   if (!demo.paused) schedule(900);
   else demo.pause.setAttribute("aria-pressed", "true");
