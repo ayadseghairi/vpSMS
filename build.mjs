@@ -124,7 +124,7 @@ write("llms.txt", `# ${CFG.productName}
 - Free trial: ${CFG.trialDays} days, every feature, no payment and no account
 - Current version: ${D.version} (${D.date})
 - Needs: a USB GSM modem and a SIM card; automated calls need a modem with voice support
-- Connects to: Enacta (vehicle inspection software, read only), Excel and CSV files, SQL databases over ODBC
+- Connects to: Enacta Soft (vehicle inspection software, read only), Excel and CSV files, SQL databases over ODBC
 - Developer: Ayad Seghiri, Khenchela, Algeria (https://ayadseghiri.dev/)
 - Contact: WhatsApp +${CFG.whatsapp}, ayadseghiri@gmail.com
 

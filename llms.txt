@@ -8,7 +8,7 @@
 - Free trial: 14 days, every feature, no payment and no account
 - Current version: 2.0.0 (2027-01-01)
 - Needs: a USB GSM modem and a SIM card; automated calls need a modem with voice support
-- Connects to: Enacta (vehicle inspection software, read only), Excel and CSV files, SQL databases over ODBC
+- Connects to: Enacta Soft (vehicle inspection software, read only), Excel and CSV files, SQL databases over ODBC
 - Developer: Ayad Seghiri, Khenchela, Algeria (https://ayadseghiri.dev/)
 - Contact: WhatsApp +213778582688, ayadseghiri@gmail.com
 
@@ -39,7 +39,7 @@ Yes. It runs on Windows 7, 8, 10 and 11 (32 or 64-bit) and on Linux, and needs v
 
 ### Can it read the customers from my software?
 
-Enacta, used by technical inspection agencies, is supported directly. Other software can export to Excel or CSV, and the program imports that file. Ask us if you want your software connected.
+Enacta Soft, used by technical inspection agencies, is supported directly. Other software can export to Excel or CSV, and the program imports that file. Ask us if you want your software connected.
 
 ### What happens if I change computers?
 
@@ -85,9 +85,9 @@ One SMS holds 70 characters in Arabic and 160 in Latin letters. Some accented le
 
 On the Customers page, click “Import CSV / Excel”. The first row must hold the column names, with at least a phone number and a date. The program recognizes the columns and shows them before it imports.
 
-### How do I connect Enacta?
+### How do I connect Enacta Soft?
 
-Open Data sources, click “Add a data source”, choose Enacta, then “Detect automatically”. The program looks for the Enacta server on your computer and local network. Then click “Sync now”. vpSMS only reads Enacta; it changes nothing in it.
+Open Data sources, click “Add a data source”, choose “Enacta”, then “Detect automatically”. The program looks for the Enacta Soft server on your computer and local network. Then click “Sync now”. vpSMS only reads Enacta Soft; it changes nothing in it.
 
 ### A customer does not want any more messages. What do I do?
 
