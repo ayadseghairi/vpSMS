@@ -1,0 +1,231 @@
+// Language switching (ar/fr/en with RTL), WhatsApp links, prices, downloads and the hero demo.
+(function () {
+  "use strict";
+  var CFG = window.SITE_CONFIG || {};
+  var I18N = window.I18N || {};
+  var LANGS = ["ar", "fr", "en"];
+  var INDUSTRIES = ["inspection", "insurance", "clinic", "contracts", "maintenance"];
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lang = pickLanguage();
+
+  function pickLanguage() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (LANGS.indexOf(q) >= 0) return q;
+    try { var s = localStorage.getItem("lang"); if (LANGS.indexOf(s) >= 0) return s; } catch (e) {}
+    var nav = (navigator.languages || [navigator.language || "fr"]).map(function (l) { return String(l).slice(0, 2); });
+    for (var i = 0; i < nav.length; i++) if (LANGS.indexOf(nav[i]) >= 0) return nav[i];
+    return "fr";
+  }
+
+  function t(key, vars) {
+    var s = (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || "";
+    vars = Object.assign({ product: CFG.productName || "vpSMS", days: CFG.trialDays || 14 }, vars || {});
+    return s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
+  }
+
+  function waLink(text) {
+    return "https://wa.me/" + String(CFG.whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(text);
+  }
+
+  // ---------------------------------------------------------------- pricing: one subscription, 1/2/3/12 months
+  var P = Object.assign({ month: 3300, discount: 10, durations: [1, 2, 3, 12] }, CFG.pricing || {});
+  var months = P.durations[0];
+
+  function money(n) {
+    // the digits are isolated left-to-right, so "3 300" is not reordered inside Arabic text
+    return "\u2066" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + "\u2069\u00A0" + t("price.currency");
+  }
+  function durationLabel(m) { return t("price.m" + m) || t("price.months", { n: m }); }
+  function quote(m) {
+    var full = m * P.month, save = m >= 12 ? Math.round(full * P.discount / 100) : 0;
+    return { full: full, save: save, total: full - save };
+  }
+  function renderPricing() {
+    var box = document.querySelector(".durations");
+    if (!box) return;
+    document.getElementById("price-month").textContent = money(P.month);
+    if (!box.children.length) {
+      P.durations.forEach(function (m) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("role", "radio");
+        b.dataset.months = m;
+        b.addEventListener("click", function () { months = m; renderPricing(); });
+        box.appendChild(b);
+      });
+    }
+    Array.prototype.forEach.call(box.children, function (b) {
+      var m = +b.dataset.months;
+      b.textContent = durationLabel(m);
+      if (m >= 12 && P.discount) {
+        var badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = "-" + P.discount + "%";
+        b.appendChild(badge);
+      }
+      b.setAttribute("aria-checked", String(m === months));
+    });
+    var q = quote(months);
+    document.getElementById("price-total").textContent = t("price.total", { total: money(q.total) });
+    document.getElementById("price-save").textContent = q.save ? t("price.save", { full: money(q.full), save: money(q.save) }) : "";
+    var cta = document.getElementById("price-cta");
+    cta.textContent = t("price.cta", { months: durationLabel(months) });
+    cta.href = waLink(t("wa.sub", { months: durationLabel(months), total: money(q.total) }));
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+      el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
+        var p = pair.split(":");
+        el.setAttribute(p[0], t(p[1]));
+      });
+    });
+    document.title = t("meta.title");
+    document.querySelectorAll("[data-product]").forEach(function (el) { el.textContent = CFG.productName || "vpSMS"; });
+    document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+
+    // WhatsApp links with a prefilled message
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      var kind = a.dataset.wa, text = t("wa.hello");
+      if (kind === "download") text = t("wa.download");
+      if (kind !== "sub") a.href = waLink(text);
+    });
+    renderPricing();
+
+    // Downloads: hide missing links and point to WhatsApp instead
+    var missing = false;
+    document.querySelectorAll("[data-dl]").forEach(function (a) {
+      var url = (CFG.downloads || {})[a.dataset.dl];
+      a.hidden = !url;
+      if (url) a.href = url; else missing = true;
+    });
+    document.querySelector(".dl-missing").hidden = !missing;
+    document.querySelector(".year").textContent = new Date().getFullYear();
+    updatePauseLabel();
+    renderIndustry(true);
+  }
+
+  // ---------------------------------------------------------------- hero demo
+  var demo = {
+    industry: "inspection", step: 0, timer: null, paused: reduceMotion,
+    phone: document.querySelector(".phone"),
+    b1: document.querySelector(".b1"), b2: document.querySelector(".b2"),
+    call: document.querySelector(".call"), sender: document.querySelector(".sender"),
+    callFrom: document.querySelector(".call-from"), clock: document.querySelector(".clock"),
+    steps: document.querySelectorAll(".steps li"), chips: document.querySelectorAll("[data-ind]"),
+    pause: document.querySelector(".pause")
+  };
+  var CLOCKS = ["09:00", "09:00", "10:00"];
+
+  function renderIndustry(keepStep) {
+    var k = demo.industry;
+    demo.sender.textContent = t("msg." + k + ".from");
+    demo.callFrom.textContent = t("msg." + k + ".from");
+    demo.b1.textContent = isolate(t("msg." + k + ".1"));
+    demo.b2.textContent = isolate(t("msg." + k + ".2"));
+    demo.chips.forEach(function (c) {
+      var on = c.dataset.ind === k;
+      c.setAttribute("aria-selected", String(on));
+      c.tabIndex = on ? 0 : -1;
+    });
+    if (!keepStep) demo.step = 0;
+    showStep(demo.paused ? 3 : demo.step);
+  }
+
+  // Keep plate numbers, references and times in reading order inside Arabic text (Unicode isolates).
+  function isolate(text) {
+    if (lang !== "ar") return text;
+    return text.replace(/[0-9A-Za-z]+(?:[-\/:.][0-9A-Za-z]+)+/g, "\u2066$&\u2069");
+  }
+
+  // step 1: SMS a week before, step 2: SMS the day before, step 3: call on the day
+  function showStep(n) {
+    demo.b1.classList.toggle("show", n >= 1);
+    demo.b2.classList.toggle("show", n >= 2);
+    demo.call.classList.toggle("show", n >= 3);
+    demo.clock.textContent = CLOCKS[Math.max(0, n - 1)];
+    demo.steps.forEach(function (li, i) { li.classList.toggle("on", i + 1 === n || (n === 0 && i === 0)); });
+  }
+
+  function tick() {
+    demo.step += 1;
+    if (demo.step > 3) {
+      demo.step = 0;
+      demo.industry = INDUSTRIES[(INDUSTRIES.indexOf(demo.industry) + 1) % INDUSTRIES.length];
+      renderIndustry(true);
+      schedule(700);
+      return;
+    }
+    showStep(demo.step);
+    schedule(demo.step === 3 ? 3800 : 2200);
+  }
+
+  function schedule(ms) {
+    clearTimeout(demo.timer);
+    if (!demo.paused) demo.timer = setTimeout(tick, ms);
+  }
+
+  function setPaused(p) {
+    demo.paused = p;
+    demo.pause.setAttribute("aria-pressed", String(p));
+    updatePauseLabel();
+    if (p) { clearTimeout(demo.timer); showStep(3); } else { demo.step = 0; showStep(0); schedule(600); }
+  }
+
+  function updatePauseLabel() {
+    var label = t(demo.paused ? "demo.play" : "demo.pause");
+    demo.pause.querySelector(".sr").textContent = label;
+    demo.pause.title = label;
+  }
+
+  demo.chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      demo.industry = c.dataset.ind;
+      renderIndustry(false);
+      if (demo.paused) showStep(3); else { showStep(0); schedule(400); }
+    });
+    c.addEventListener("keydown", function (e) {
+      var i = INDUSTRIES.indexOf(c.dataset.ind), d = 0;
+      var next = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+      var prev = document.documentElement.dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+      if (e.key === next) d = 1; else if (e.key === prev) d = -1; else return;
+      e.preventDefault();
+      var target = demo.chips[(i + d + INDUSTRIES.length) % INDUSTRIES.length];
+      target.focus(); target.click();
+    });
+  });
+  demo.pause.addEventListener("click", function () { setPaused(!demo.paused); });
+  // stop the loop while the hero is off screen
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) clearTimeout(demo.timer);
+        else if (!demo.paused) schedule(800);
+      });
+    }).observe(demo.phone);
+  }
+
+  // floating WhatsApp button (phones, tablets): only once the hero's own buttons are off screen
+  var fab = document.querySelector(".wa-fab"), heroCta = document.querySelector(".hero .cta-row");
+  if (fab && heroCta) {
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(function (en) { fab.classList.toggle("on", !en[0].isIntersecting); }).observe(heroCta);
+    else fab.classList.add("on");
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.dataset.lang;
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+      try { var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch (e) {}
+      applyLanguage();
+    });
+  });
+
+  applyLanguage();
+  if (!demo.paused) schedule(900);
+  else demo.pause.setAttribute("aria-pressed", "true");
+})();
