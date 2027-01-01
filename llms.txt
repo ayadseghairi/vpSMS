@@ -6,7 +6,7 @@
 - Languages: Arabic, French, English
 - Price: 3300 DZD per month; 35640 DZD for 12 months (10% off). SMS and calls are charged by the customer's own mobile operator.
 - Free trial: 14 days, every feature, no payment and no account
-- Current version: 2.1.0 (2027-01-01)
+- Current version: 2.1.1 (2027-01-01)
 - Needs: a USB GSM modem and a SIM card; automated calls need a modem with voice support
 - Connects to: Enacta Soft (vehicle inspection software, read only), Excel and CSV files, SQL databases over ODBC
 - Developer: Ayad Seghiri, Khenchela, Algeria (https://ayadseghiri.dev/)
@@ -23,9 +23,9 @@
 
 ## Downloads
 
-- [Windows, all computers](https://github.com/ayadseghairi/vpSMS/releases/download/v2.1.0/vpsms-setup-2.1.0-windows-x86.exe): Windows 7, 8, 10 and 11, 32 or 64-bit
-- [Windows 64-bit](https://github.com/ayadseghairi/vpSMS/releases/download/v2.1.0/vpsms-setup-2.1.0-windows-x64.exe): 64-bit Windows 7 to 11 only
-- [Linux 64-bit](https://github.com/ayadseghairi/vpSMS/releases/download/v2.1.0/vpsms-2.1.0-linux-x64.tar.gz): Recent distributions with systemd (x86_64)
+- [Windows, all computers](https://github.com/ayadseghairi/vpSMS/releases/download/v2.1.1/vpsms-setup-2.1.1-windows-x86.exe): Windows 7, 8, 10 and 11, 32 or 64-bit
+- [Windows 64-bit](https://github.com/ayadseghairi/vpSMS/releases/download/v2.1.1/vpsms-setup-2.1.1-windows-x64.exe): 64-bit Windows 7 to 11 only
+- [Linux 64-bit](https://github.com/ayadseghairi/vpSMS/releases/download/v2.1.1/vpsms-2.1.1-linux-x64.tar.gz): Recent distributions with systemd (x86_64)
 
 ## Questions
 
@@ -95,7 +95,7 @@ On the Customers page, click “Import CSV / Excel”. The first row must hold t
 
 ### How do I connect Enacta Soft?
 
-Open Data sources, click “Add a data source”, choose “Enacta”, then “Detect automatically”. The program looks for the Enacta Soft server on your computer and local network. Then click “Sync now”. vpSMS only reads Enacta Soft; it changes nothing in it.
+Open Customers and click “Import from Enacta Soft”. The program looks for the Enacta Soft server on your computer and local network and fills in the settings; you can leave the password empty. Click Save, then accept the import. vpSMS only reads Enacta Soft; it changes nothing there.
 
 ### A customer does not want any more messages. What do I do?
 
