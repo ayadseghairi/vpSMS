@@ -26,6 +26,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* until the texts are in the visitor's language (see the end of i18n.js) */
+.lang-wait body { visibility: hidden; animation: lang-show 0s 3s forwards; }
+@keyframes lang-show { to { visibility: visible; } }
 body {
   margin: 0;
   font-family: "Readex Pro", "Segoe UI", Tahoma, sans-serif;

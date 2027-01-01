@@ -234,6 +234,7 @@
   });
 
   applyLanguage();
+  document.documentElement.classList.remove("lang-wait");   // set by i18n.js
   if (!demo.paused) schedule(900);
   else demo.pause.setAttribute("aria-pressed", "true");
 })();

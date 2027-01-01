@@ -352,3 +352,7 @@ window.I18N = {
     "lang.label": "اللغة"
   }
 };
+
+// The page stays hidden until app.js has put the texts in the visitor's language: showing it
+// earlier makes everything jump (styles.css shows it anyway after 3 s if app.js cannot load).
+document.documentElement.classList.add("lang-wait");
