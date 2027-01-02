@@ -6,7 +6,7 @@
 - Languages: Arabic, French, English
 - Price: 3300 DZD per month; 35640 DZD for 12 months (10% off). SMS and calls are charged by the customer's own mobile operator.
 - Free trial: 14 days, every feature, no payment and no account
-- Current version: 2.1.1 (2027-01-01)
+- Current version: 2.2.0 (2027-01-02)
 - Needs: a USB GSM modem and a SIM card; automated calls need a modem with voice support
 - Connects to: Enacta Soft (vehicle inspection software, read only), Excel and CSV files, SQL databases over ODBC
 - Developer: Ayad Seghiri, Khenchela, Algeria (https://ayadseghiri.dev/)
@@ -23,9 +23,9 @@
 
 ## Downloads
 
-- [Windows, all computers](https://github.com/ayadseghairi/vpSMS/releases/download/v2.1.1/vpsms-setup-2.1.1-windows-x86.exe): Windows 7, 8, 10 and 11, 32 or 64-bit
-- [Windows 64-bit](https://github.com/ayadseghairi/vpSMS/releases/download/v2.1.1/vpsms-setup-2.1.1-windows-x64.exe): 64-bit Windows 7 to 11 only
-- [Linux 64-bit](https://github.com/ayadseghairi/vpSMS/releases/download/v2.1.1/vpsms-2.1.1-linux-x64.tar.gz): Recent distributions with systemd (x86_64)
+- [Windows, all computers](https://github.com/ayadseghairi/vpSMS/releases/download/v2.2.0/vpsms-setup-2.2.0-windows-x86.exe): Windows 7 (with Service Pack 1), 8, 10 and 11, 32 or 64-bit
+- [Windows 64-bit](https://github.com/ayadseghairi/vpSMS/releases/download/v2.2.0/vpsms-setup-2.2.0-windows-x64.exe): 64-bit Windows 7 (with Service Pack 1) to 11 only
+- [Linux 64-bit](https://github.com/ayadseghairi/vpSMS/releases/download/v2.2.0/vpsms-2.2.0-linux-x64.tar.gz): Recent distributions with systemd (x86_64)
 
 ## Questions
 
@@ -76,6 +76,8 @@ No. It looks for a new version every day, checks its digital signature, download
 ### Which modem should I choose?
 
 For SMS only, a Huawei USB stick such as the E3131 is enough. For SMS and calls, choose a Huawei E1550 or E173 with voice firmware. Two sticks of the same model can have different firmware, so ask us before you buy one for calls.
+Modems that appear as a network card are also supported for SMS: the ZTE MF710M is tested, and other ZTE and Huawei HiLink models may work. Ask us about your model first.
+The Modems page shows whether a SIM card is inserted, its operator and its credit.
 
 ### Why don't I see the call options?
 
@@ -84,6 +86,7 @@ The program checks each modem. If it does not support voice, as with the E3131 a
 ### Can I use several modems?
 
 Yes. They share the work, which is faster and lets you use SIM cards from several operators.
+A ZTE or Huawei 4G router with a SIM card can be added with “Add a network modem” on the Modems page; not every model works, and the computer must stay connected to it.
 
 ### How many SMS does one message use?
 

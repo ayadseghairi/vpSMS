@@ -7,16 +7,16 @@ window.SITE_CONFIG = {
   // Shown on download.html. For a new version: create the release on GitHub, then change version, date, base and
   // files here (size in bytes, sha256 from SHA256SUMS.txt). No files = visitors are pointed to WhatsApp.
   downloads: {
-    version: "2.1.1",
-    date: "2027-01-01",
-    base: "https://github.com/ayadseghairi/vpSMS/releases/download/v2.1.1/",
+    version: "2.2.0",
+    date: "2027-01-02",
+    base: "https://github.com/ayadseghairi/vpSMS/releases/download/v2.2.0/",
     files: {
-      windows: { name: "vpsms-setup-2.1.1-windows-x86.exe", size: 30015926,
-        sha256: "e9bb775903da390e43ad464925eba15f6be315d131823f65a12b3ed15349fb5e" },
-      windows64: { name: "vpsms-setup-2.1.1-windows-x64.exe", size: 29159865,
-        sha256: "7e0e1b3b559526985a85398d5d51396f9c19703b028d25ca8b737edcd2a72337" },
-      linux: { name: "vpsms-2.1.1-linux-x64.tar.gz", size: 32464277,
-        sha256: "24c94103d07c7598bbe57a1c117f4ef18e3ec0ec3c3f7fa5be0052163c041418" }
+      windows: { name: "vpsms-setup-2.2.0-windows-x86.exe", size: 30097362,
+        sha256: "2329181ba888cae546ed0dc806e0ed2ab1814d27d55dd6f4d9b2aca223ff1de7" },
+      windows64: { name: "vpsms-setup-2.2.0-windows-x64.exe", size: 29238836,
+        sha256: "3001edf5acf34b32f117e1e204d16deeb0e596253718a2909d1140aaa2b52f39" },
+      linux: { name: "vpsms-2.2.0-linux-x64.tar.gz", size: 32621227,
+        sha256: "89801df0fa9446c32e4ac51fb9514358709aa48908cca2468d7699f2974f70a4" }
     }
   },
   // Subscription: price per month (DA), discount from 12 months (%), durations offered (months).
